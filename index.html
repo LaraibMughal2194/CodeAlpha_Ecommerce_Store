@@ -3,59 +3,201 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUMORA | Home</title>
+  <meta name="description" content="Shop fashion, accessories, watches, beauty and lifestyle essentials at LUMORA Pakistan.">
+  <title>LUMORA | Everyday Essentials, Elevated</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html">LUMORA</a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="products.html">Shop</a>
-      <a href="cart.html">Cart <span data-cart-count>0</span></a>
-      <a href="account.html">My Account</a>
-      <a href="login.html">Login</a>
-    </nav>
-  </div>
+
+<header class="navbar">
+  <a href="index.html" class="logo">
+    LUMORA
+    <span>EVERYDAY ESSENTIALS</span>
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop</a>
+    <a href="cart.html">Cart</a>
+    <a href="account.html">My Account</a>
+    <a href="login.html">Login</a>
+  </nav>
 </header>
 
 <main>
+
   <section class="hero">
-    <div class="container hero-inner">
-      <div class="eyebrow">The LUMORA edit</div>
-      <h1>Thoughtful pieces.<br>Everyday elegance.</h1>
-      <p>Discover a considered collection of essentials selected to bring a little more intention to everyday living.</p>
-      <a class="btn" href="products.html">Explore the collection</a>
+    <div class="hero-content">
+      <span class="eyebrow">WELCOME TO LUMORA</span>
+      <h1>Everyday Essentials,<br>Elevated.</h1>
+      <p>
+        Discover thoughtfully selected products that bring
+        style, elegance and comfort into your everyday life.
+      </p>
+      <a href="products.html" class="btn">Explore Collection</a>
     </div>
   </section>
 
-  <section class="section container">
-    <div class="section-head">
+  <section class="section">
+    <div class="section-heading">
       <div>
-        <div class="eyebrow">Curated for you</div>
-        <h2>Featured collection</h2>
-        <p class="muted">Explore the latest pieces from LUMORA.</p>
+        <span class="eyebrow">DISCOVER YOUR STYLE</span>
+        <h2>Shop by Category</h2>
+        <p>Explore our collections and find your favourites.</p>
       </div>
-      <a class="btn btn-outline" href="products.html">View all products</a>
+      <a href="products.html" class="text-link">View All Products →</a>
     </div>
-    <div id="product-grid" class="grid"></div>
-    <p id="page-message"></p>
+
+    <div class="category-grid">
+
+      <a href="products.html?category=Fashion" class="category-card">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="Fashion">
+        <div class="category-overlay">
+          <h3>Fashion</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+
+      <a href="products.html?category=Accessories" class="category-card">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800" alt="Accessories">
+        <div class="category-overlay">
+          <h3>Accessories</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+
+      <a href="products.html?category=Watches" class="category-card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" alt="Watches">
+        <div class="category-overlay">
+          <h3>Watches</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+
+      <a href="products.html?category=Beauty" class="category-card">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800" alt="Beauty">
+        <div class="category-overlay">
+          <h3>Beauty</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+
+      <a href="products.html?category=Home%20%26%20Living" class="category-card">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" alt="Home and Living">
+        <div class="category-overlay">
+          <h3>Home & Living</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+
+      <a href="products.html?category=Lifestyle" class="category-card">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800" alt="Lifestyle">
+        <div class="category-overlay">
+          <h3>Lifestyle</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+
+    </div>
   </section>
+
+  <section class="section featured-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">OUR SELECTION</span>
+        <h2>Featured Products</h2>
+        <p>Find something special for yourself.</p>
+      </div>
+      <a href="products.html" class="text-link">Shop All →</a>
+    </div>
+
+    <div id="featured-products" class="product-grid">
+      <p>Loading products...</p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-content">
+      <span class="eyebrow">THE LUMORA EXPERIENCE</span>
+      <h2>Style Meets Everyday Living.</h2>
+      <p>
+        At LUMORA, we believe everyday essentials should
+        reflect your personality. Explore a curated selection
+        of products designed to make everyday shopping easier
+        and more enjoyable.
+      </p>
+      <a href="products.html" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">WE ARE HERE TO HELP</span>
+        <h2>Get in Touch</h2>
+        <p>Have a question? Contact the LUMORA team.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <span class="contact-icon">✉</span>
+        <h3>Email Us</h3>
+        <a href="mailto:info@lumora.com">info@lumora.com</a>
+      </div>
+
+      <div class="contact-card">
+        <span class="contact-icon">☎</span>
+        <h3>Call / WhatsApp</h3>
+        <a href="https://wa.me/92304560692" target="_blank" rel="noopener">
+          0304560692
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <span class="contact-icon">⌖</span>
+        <h3>Our Location</h3>
+        <p>Pakistan</p>
+      </div>
+
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
-  <div class="container footer-row">
-    <div><a class="brand" href="index.html">LUMORA</a><p>Everyday essentials, thoughtfully selected.</p></div>
-    <div>© 2026 LUMORA. All rights reserved.</div>
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">LUMORA</a>
+      <p>Everyday Essentials, Elevated.</p>
+      <p>Discover products that complement your lifestyle.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="account.html">My Account</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Contact Us</h3>
+      <a href="mailto:info@lumora.com">info@lumora.com</a>
+      <a href="https://wa.me/92304560692" target="_blank" rel="noopener">0304560692</a>
+      <span>Pakistan</span>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 LUMORA. All Rights Reserved.</p>
+    <p>Designed for Everyday Living.</p>
   </div>
 </footer>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
-    <a href="index.html" class="logo">LUMORA.</a>
-    <p>© 2026 LUMORA. All rights reserved.</p>
-  </footer>
-</body>
-</html>
-
