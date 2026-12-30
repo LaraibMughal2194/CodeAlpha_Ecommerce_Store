@@ -1,6 +1,12 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {
+  getFirestore
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {
+  getAuth
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAvLCHaP-VhogwNsmd6WcrW9JUeCAYYxdA",
@@ -12,14 +18,11 @@ const firebaseConfig = {
   measurementId: "G-TE67S87VKP"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Firestore
+const auth = getAuth(app);
 const db = getFirestore(app);
 
-// Make database accessible to existing frontend
-window.firebaseApp = app;
-window.db = db;
+export { app, auth, db };
 
-console.log("LUMORA Firebase connected successfully!");
+console.log("LUMORA Firebase initialized.");
