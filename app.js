@@ -20,7 +20,7 @@ import {
   query,
   where,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js-auth.js";
 
 const $ = id => document.getElementById(id);
 const money = n => "Rs. " + Number(n || 0).toLocaleString("en-PK");
