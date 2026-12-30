@@ -1,211 +1,230 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-const products = [
-  {
-    id: 1,
-    name: "Gentle Facial Cleanser",
-    category: "Cleansers",
-    price: 1800,
-    image: "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600",
-    description: "A gentle daily cleansing essential."
-  },
-  {
-    id: 2,
-    name: "Vitamin C Glow Serum",
-    category: "Serums",
-    price: 2500,
-    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
-    description: "A lightweight serum for your skincare routine."
-  },
-  {
-    id: 3,
-    name: "Hydrating Face Cream",
-    category: "Moisturizers",
-    price: 2200,
-    image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600",
-    description: "A nourishing daily moisturizing cream."
-  },
-  {
-    id: 4,
-    name: "Daily Skin Cleanser",
-    category: "Cleansers",
-    price: 1600,
-    image: "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=600",
-    description: "A simple addition to your daily routine."
-  },
-  {
-    id: 5,
-    name: "Radiance Serum",
-    category: "Serums",
-    price: 2800,
-    image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600",
-    description: "A lightweight skincare serum."
-  },
-  {
-    id: 6,
-    name: "Daily Moisturizer",
-    category: "Moisturizers",
-    price: 2000,
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600",
-    description: "An everyday moisturizing essential."
-  }
-];
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-let cart = JSON.parse(localStorage.getItem("lumoraCart") || "[]");
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAvLCHaP-VhogwNsmd6WcrW9JUeCAYYxdA",
+  authDomain: "lumora-store-a5985.firebaseapp.com",
+  projectId: "lumora-store-a5985",
+  storageBucket: "lumora-store-a5985.firebasestorage.app",
+  messagingSenderId: "910025220234",
+  appId: "1:910025220234:web:5b382d3d320a3b49eb0d73",
+  measurementId: "G-TE67S87VKP"
+};
+
+// Connect Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Website data
+let products = [];
 let currentCategory = "All";
+let cart = JSON.parse(localStorage.getItem("lumoraCart") || "[]");
 
-const money = amount => amount.toLocaleString("en-PK");
+// HTML elements
+const productsContainer = document.getElementById("all-products");
+const emptyMessage = document.getElementById("empty-message");
+const searchInput = document.getElementById("search-input");
+const cartCount = document.getElementById("cart-count");
+const modal = document.getElementById("product-modal");
+const modalDetails = document.getElementById("modal-details");
 
+// Secure text for HTML
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+// Save cart
 function saveCart() {
   localStorage.setItem("lumoraCart", JSON.stringify(cart));
   renderCart();
 }
 
-function addToCart(id) {
-  const item = cart.find(p => p.id === id);
-  if (item) item.quantity++;
-  else cart.push({ id, quantity: 1 });
-  saveCart();
-  alert("Product added to your shopping bag!");
-}
-
-function removeFromCart(id) {
-  cart = cart.filter(p => p.id !== id);
-  saveCart();
-}
-
+// Update cart count
 function renderCart() {
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const countEl = document.getElementById("cart-count");
-  if (countEl) countEl.textContent = count;
+  if (cartCount) {
+    cartCount.textContent = cart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
+  }
+}
 
-  const container = document.getElementById("cart-items");
-  if (!container) return;
+// Add product to cart
+function addToCart(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
 
-  let total = 0;
-  container.innerHTML = "";
+  const existing = cart.find(item => item.id === productId);
 
-  if (!cart.length) {
-    container.textContent = "Your shopping bag is empty.";
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price) || 0,
+      quantity: 1
+    });
   }
 
-  cart.forEach(item => {
-    const product = products.find(p => p.id === item.id);
-    if (!product) return;
-    total += product.price * item.quantity;
-
-    const row = document.createElement("div");
-    row.className = "cart-row";
-    row.innerHTML = `
-      <span>${product.name} × ${item.quantity}</span>
-      <strong>Rs. ${money(product.price * item.quantity)}</strong>
-      <button data-remove="${product.id}">Remove</button>
-    `;
-    container.appendChild(row);
-  });
-
-  document.getElementById("cart-total").textContent = money(total);
+  saveCart();
+  alert(product.name + " added to your cart!");
 }
 
+// Product card
 function productCard(product) {
+  const image = product.imageUrl || product.image || product.img || "";
+
   return `
     <article class="product-card">
-      <img src="${product.image}" alt="${product.name}" loading="lazy">
-      <h3>${product.name}</h3>
-      <p>${product.category}</p>
-      <p class="price">Rs. ${money(product.price)}</p>
-      <div class="card-actions">
-        <button data-view="${product.id}">View Details</button>
-        <button data-add="${product.id}">Add to Bag</button>
-      </div>
+      ${
+        image
+          ? `<img src="${escapeHTML(image)}"
+               alt="${escapeHTML(product.name)}"
+               loading="lazy">`
+          : `<div class="product-image-placeholder">LUMORA</div>`
+      }
+
+      <h3>${escapeHTML(product.name)}</h3>
+      <p>${escapeHTML(product.category)}</p>
+      <p>PKR ${Number(product.price || 0).toLocaleString("en-PK")}</p>
+
+      <button data-add="${escapeHTML(product.id)}">
+        Add to Cart
+      </button>
+
+      <button data-view="${escapeHTML(product.id)}">
+        View Details
+      </button>
     </article>
   `;
 }
 
+// Display products
 function renderProducts() {
-  const featured = document.getElementById("featured-products");
-  const all = document.getElementById("all-products");
-  const search = document.getElementById("search-input");
-  const query = search ? search.value.toLowerCase().trim() : "";
+  if (!productsContainer) return;
 
-  if (featured) {
-    featured.innerHTML = products.slice(0, 3).map(productCard).join("");
-  }
+  const searchTerm = searchInput
+    ? searchInput.value.toLowerCase().trim()
+    : "";
 
-  if (all) {
-    const filtered = products.filter(p =>
-      (currentCategory === "All" || p.category === currentCategory) &&
-      p.name.toLowerCase().includes(query)
-    );
-    all.innerHTML = filtered.map(productCard).join("");
-    document.getElementById("empty-message").textContent =
-      filtered.length ? "" : "No products found.";
+  const filteredProducts = products.filter(product => {
+    const matchesCategory =
+      currentCategory === "All" ||
+      String(product.category || "").toLowerCase() ===
+      currentCategory.toLowerCase();
+
+    const matchesSearch =
+      String(product.name || "").toLowerCase().includes(searchTerm) ||
+      String(product.description || "").toLowerCase().includes(searchTerm);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  productsContainer.innerHTML = filteredProducts
+    .map(productCard)
+    .join("");
+
+  if (emptyMessage) {
+    emptyMessage.hidden = filteredProducts.length !== 0;
   }
 }
 
-function showDetails(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
+// Show product details
+function showDetails(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product || !modal || !modalDetails) return;
 
-  document.getElementById("modal-details").innerHTML = `
-    <img src="${product.image}" alt="${product.name}">
-    <h2>${product.name}</h2>
-    <p>${product.description}</p>
-    <h3>Rs. ${money(product.price)}</h3>
-    <button class="btn" data-add="${product.id}">Add to Bag</button>
+  const image = product.imageUrl || product.image || product.img || "";
+
+  modalDetails.innerHTML = `
+    ${image
+      ? `<img src="${escapeHTML(image)}"
+             alt="${escapeHTML(product.name)}"
+             style="max-width:100%">`
+      : ""
+    }
+
+    <h2>${escapeHTML(product.name)}</h2>
+    <p>${escapeHTML(product.description || "Discover this LUMORA product.")}</p>
+    <p>Category: ${escapeHTML(product.category)}</p>
+    <h3>PKR ${Number(product.price || 0).toLocaleString("en-PK")}</h3>
+
+    <button data-add="${escapeHTML(product.id)}">
+      Add to Cart
+    </button>
   `;
 
-  document.getElementById("product-modal").hidden = false;
+  modal.hidden = false;
 }
 
+// Product and button clicks
 document.addEventListener("click", event => {
-  const add = event.target.closest("[data-add]");
-  const view = event.target.closest("[data-view]");
-  const remove = event.target.closest("[data-remove]");
-  const filter = event.target.closest("[data-category]");
+  const addButton = event.target.closest("[data-add]");
+  const viewButton = event.target.closest("[data-view]");
+  const categoryButton = event.target.closest("[data-category]");
 
-  if (add) addToCart(Number(add.dataset.add));
-  if (view) showDetails(Number(view.dataset.view));
-  if (remove) removeFromCart(Number(remove.dataset.remove));
+  if (addButton) {
+    addToCart(addButton.dataset.add);
+  }
 
-  if (filter) {
-    currentCategory = filter.dataset.category;
-    document.querySelectorAll(".filter-btn").forEach(btn =>
-      btn.classList.toggle("active", btn === filter)
-    );
+  if (viewButton) {
+    showDetails(viewButton.dataset.view);
+  }
+
+  if (categoryButton) {
+    currentCategory = categoryButton.dataset.category || "All";
     renderProducts();
   }
 });
 
-const searchInput = document.getElementById("search-input");
-if (searchInput) searchInput.addEventListener("input", renderProducts);
-
-const closeModal = document.getElementById("close-modal");
-if (closeModal) {
-  closeModal.addEventListener("click", () => {
-    document.getElementById("product-modal").hidden = true;
-  });
+// Search products
+if (searchInput) {
+  searchInput.addEventListener("input", renderProducts);
 }
 
-const modal = document.getElementById("product-modal");
-if (modal) {
-  modal.addEventListener("click", event => {
-    if (event.target === modal) modal.hidden = true;
-  });
+// Close product modal
+document.getElementById("close-modal")?.addEventListener("click", () => {
+  if (modal) modal.hidden = true;
+});
+
+// Load products from Firestore
+if (productsContainer) {
+  productsContainer.innerHTML = "<p>Loading LUMORA products...</p>";
 }
 
-const checkout = document.getElementById("checkout-btn");
-if (checkout) {
-  checkout.addEventListener("click", () => {
-    const message = document.getElementById("checkout-message");
-    if (!cart.length) {
-      message.textContent = "Please add products to your bag first.";
-      return;
+onSnapshot(
+  collection(db, "products"),
+  snapshot => {
+    products = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    renderProducts();
+  },
+  error => {
+    console.error("Firebase error:", error);
+
+    if (productsContainer) {
+      productsContainer.innerHTML =
+        "<p>Unable to load products. Please check your Firebase settings.</p>";
     }
-    message.textContent =
-      "Demo checkout only. Backend order processing will be connected in the next stage.";
-  });
-}
+  }
+);
 
-renderProducts();
+// Initial cart display
 renderCart();
 
