@@ -3,40 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUMORA | Shop</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <meta name="description" content="Shop the LUMORA collection. Fashion, accessories, watches, beauty and more.">
+  <title>Shop Collection | LUMORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html">LUMORA</a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="products.html">Shop</a>
-      <a href="cart.html">Cart <span data-cart-count>0</span></a>
-      <a href="account.html">My Account</a>
-      <a href="login.html">Login</a>
-    </nav>
-  </div>
+
+<div class="announcement">
+  Welcome to LUMORA — Discover your everyday favourites.
+</div>
+
+<header class="navbar">
+  <a href="index.html" class="logo">
+    LUMORA
+    <span>EVERYDAY ESSENTIALS</span>
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html" class="active">Shop</a>
+    <a href="index.html#categories">Collections</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="account.html">Account</a>
+    <a href="cart.html" class="cart-nav">Cart <span data-cart-count>0</span></a>
+    <a href="login.html">Login</a>
+  </nav>
 </header>
 
-<main class="container">
-  <section class="page-intro">
-    <div class="eyebrow">Shop LUMORA</div>
-    <h1 class="page-title">The collection</h1>
-    <p class="muted">Find the pieces that fit your everyday.</p>
+<main>
+
+  <section class="shop-hero">
+    <span class="eyebrow">THE LUMORA COLLECTION</span>
+    <h1>Find Your <em>Something.</em></h1>
+    <p>Thoughtful finds. Timeless style. Everyday essentials.</p>
   </section>
 
-  <div class="toolbar">
-    <input id="search-products" type="search" placeholder="Search products...">
-    <select id="filter-category">
-      <option value="">All categories</option>
-    </select>
+  <section class="shop-container">
+
+    <div class="shop-heading">
+      <div>
+        <span class="eyebrow">CURATED FOR EVERYDAY</span>
+        <h2>Shop All Products</h2>
+      </div>
+      <span class="shop-note">EXPLORE THE COLLECTION</span>
+    </div>
+
+    <div class="toolbar">
+      <input
+        id="search-products"
+        type="search"
+        placeholder="Search by product name..."
+        aria-label="Search products"
+      >
+
+      <select id="filter-category" aria-label="Filter by category">
+        <option value="">All Categories</option>
+      </select>
+    </div>
+
+    <div class="shop-label">
+      <span>OUR PRODUCTS</span>
+      <span>SELECTED WITH CARE — LUMORA</span>
+    </div>
+
+    <div id="product-grid" class="product-grid">
+      <p>Loading products...</p>
+    </div>
+
+    <p id="page-message"></p>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">LUMORA</a>
+      <span class="footer-tagline">EVERYDAY ESSENTIALS</span>
+      <p>Everyday Essentials, Elevated.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">Cart</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Contact</h3>
+      <a href="mailto:info@lumora.com">info@lumora.com</a>
+      <a href="https://wa.me/92304560692">0304560692</a>
+      <span>Pakistan</span>
+    </div>
   </div>
 
-  <div id="product-grid" class="grid"></div>
-  <p id="page-message"></p>
-</main>
+  <div class="footer-bottom">
+    <p>© 2026 LUMORA. All Rights Reserved.</p>
+    <p>Designed for Everyday Living.</p>
+  </div>
+</footer>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
