@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMORA | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">LUMORA ADMIN</a>
+    <nav class="nav-links">
+      <a href="index.html">Website</a>
+      <a href="account.html">Account</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="page-intro">
+    <div class="eyebrow">Store management</div>
+    <h1 class="page-title">Admin dashboard</h1>
+    <p class="muted">Manage your catalog and customer orders.</p>
+  </section>
+
+  <div id="admin-content">
+    <div class="admin-grid">
+      <form class="panel" id="product-form">
+        <h2>Add product</h2>
+
+        <label for="product-name">Product name</label>
+        <input id="product-name" required>
+
+        <label for="product-category">Category</label>
+        <input id="product-category" required>
+
+        <label for="product-price">Price (PKR)</label>
+        <input id="product-price" type="number" min="1" required>
+
+        <label for="product-image">Image URL</label>
+        <input id="product-image" type="url" required>
+
+        <label for="product-description">Description</label>
+        <textarea id="product-description" required></textarea>
+
+        <button type="submit">Add product</button>
+        <div id="admin-message"></div>
+      </form>
+
+      <section class="panel">
+        <h2>Catalog</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>Customer orders</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Total</th>
+              <th>Phone</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
