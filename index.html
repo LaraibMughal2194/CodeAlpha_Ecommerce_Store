@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,47 +7,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop | LUMORA</title>
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="script.js"></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <header>
+  <header class="navbar">
+    <a href="index.html" class="logo">LUMORA<span>.</span></a>
     <nav>
-      <a href="index.html">LUMORA</a>
       <a href="index.html">Home</a>
-      <a href="index.html#all-products">Shop</a>
-      <span>Cart: <span id="cart-count">0</span></span>
+      <a href="products.html">Shop</a>
+      <a href="index.html#about">Our Story</a>
+      <a href="index.html#cart">Cart (<span id="cart-count">0</span>)</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Discover Your Glow</h1>
-    <p>Skincare made for your everyday glow.</p>
+  <main class="section">
+    <p class="eyebrow">THE LUMORA COLLECTION</p>
+    <h1>Find Your Glow.</h1>
+    <p>Explore our carefully curated skincare essentials.</p>
 
     <input type="search" id="search-input"
-      placeholder="Search products...">
+      placeholder="Search skincare products...">
 
-    <div class="categories">
-      <button data-category="All">All</button>
-      <button data-category="Cleansers">Cleansers</button>
-      <button data-category="Serums">Serums</button>
-      <button data-category="Moisturizers">Moisturizers</button>
+    <div class="filters">
+      <button class="filter-btn active" data-category="All">All</button>
+      <button class="filter-btn" data-category="Cleansers">Cleansers</button>
+      <button class="filter-btn" data-category="Serums">Serums</button>
+      <button class="filter-btn" data-category="Moisturizers">Moisturizers</button>
     </div>
 
-    <section id="all-products"></section>
-    <p id="empty-message" hidden>No products found.</p>
+    <div class="product-grid" id="all-products"></div>
+    <p id="empty-message"></p>
 
-    <div id="product-modal" hidden>
-      <button id="close-modal">Close</button>
-      <div id="modal-details"></div>
+    <div id="product-modal" class="modal" hidden>
+      <div class="modal-content">
+        <button id="close-modal" class="close-btn">×</button>
+        <div id="modal-details"></div>
+      </div>
     </div>
   </main>
 
-  <script>
-    document.getElementById("close-modal")?.addEventListener("click", () => {
-      document.getElementById("product-modal").hidden = true;
-    });
-  </script>
-
+  <footer>
+    <a href="index.html" class="logo">LUMORA.</a>
+    <p>© 2026 LUMORA. All rights reserved.</p>
+  </footer>
 </body>
 </html>
+
