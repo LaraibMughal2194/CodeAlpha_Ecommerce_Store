@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMORA | My Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">LUMORA</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">Cart <span data-cart-count>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="page-intro">
+    <div class="eyebrow">Your LUMORA</div>
+    <h1 class="page-title">My account</h1>
+  </section>
+
+  <div class="panel">
+    <p id="account-info">Loading account...</p>
+    <button id="logout-button" class="btn-outline" type="button">
+      Sign out
+    </button>
+  </div>
+
+  <section class="section">
+    <h2>Your orders</h2>
+    <div id="my-orders" class="grid"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
