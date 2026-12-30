@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMORA | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">LUMORA</a>
+    <a href="products.html">Shop</a>
+  </div>
+</header>
+
+<main class="container">
+  <form class="form-card" id="login-form">
+    <div class="eyebrow">Welcome back</div>
+    <h1>Sign in</h1>
+    <p class="muted">Access your LUMORA account and orders.</p>
+
+    <label for="login-email">Email address</label>
+    <input id="login-email" type="email" required>
+
+    <label for="login-password">Password</label>
+    <input id="login-password" type="password" required>
+
+    <button type="submit">Sign in</button>
+    <div id="auth-message" aria-live="polite"></div>
+    <p class="small">New to LUMORA? <a href="signup.html">Create an account</a>.</p>
+  </form>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
